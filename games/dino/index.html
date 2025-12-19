@@ -1,0 +1,165 @@
+<!-- games/dino/index.html - Rebuilt for smooth animations -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dino Runner | Web Games Collection</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container dino-page">
+        <header class="game-header dino-header">
+            <a href="../../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Games
+            </a>
+
+            <div class="header-title">
+                <h1><i class="fas fa-running"></i> Dino Runner</h1>
+                <p class="tagline">Jump, duck, collect coins — survive the rush.</p>
+            </div>
+
+            <div class="score-board" aria-label="Scoreboard">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="score">High: <span id="high-score">0</span></div>
+                <div class="score">Speed: <span id="speed">1</span>x</div>
+                <div class="score">Dist: <span id="distance">0</span>m</div>
+            </div>
+        </header>
+
+        <main class="game-main dino-main">
+            <section class="stage" aria-label="Game stage">
+                <div class="game-canvas-container dino-stage">
+                    <canvas id="game-canvas" width="800" height="400" aria-label="Dino Runner canvas"></canvas>
+
+                    <div class="hud" aria-hidden="true">
+                        <div class="hud-chip"><i class="fas fa-star"></i> <span id="hud-score">0</span></div>
+                        <div class="hud-chip"><i class="fas fa-route"></i> <span id="hud-distance">0</span>m</div>
+                        <div class="hud-chip"><i class="fas fa-tachometer-alt"></i> <span id="hud-speed">1</span>x</div>
+                        <div class="hud-chip"><i class="fas fa-coins"></i> <span id="hud-coins">0</span></div>
+                    </div>
+
+                    <div class="overlay" id="start-screen" role="dialog" aria-modal="true">
+                        <div class="panel">
+                            <div class="panel-badge">NEW RUN</div>
+                            <h2 class="panel-title">DINO RUNNER</h2>
+                            <p class="panel-subtitle">Press <strong>Space</strong> / <strong>↑</strong> to jump, <strong>↓</strong> to duck.</p>
+
+                            <div class="quick-controls">
+                                <div class="qc"><span class="keycap">↑</span><span>Jump</span></div>
+                                <div class="qc"><span class="keycap">Space</span><span>Jump</span></div>
+                                <div class="qc"><span class="keycap">↓</span><span>Duck</span></div>
+                                <div class="qc"><span class="keycap"><i class="fas fa-mouse"></i></span><span>Tap/Click</span></div>
+                            </div>
+
+                            <div class="picker">
+                                <div class="picker-title"><i class="fas fa-user-circle"></i> Choose a runner</div>
+                                <div class="picker-grid" role="list">
+                                    <button class="pick active" data-char="dino" role="listitem">
+                                        <span class="avatar dino"></span>
+                                        <span class="label">Dino</span>
+                                    </button>
+                                    <button class="pick" data-char="robot" role="listitem">
+                                        <span class="avatar robot"></span>
+                                        <span class="label">Robot</span>
+                                    </button>
+                                    <button class="pick" data-char="unicorn" role="listitem">
+                                        <span class="avatar unicorn"></span>
+                                        <span class="label">Unicorn</span>
+                                    </button>
+                                    <button class="pick" data-char="ninja" role="listitem">
+                                        <span class="avatar ninja"></span>
+                                        <span class="label">Ninja</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="panel-actions">
+                                <button id="start-game-btn" class="btn btn-primary">
+                                    <i class="fas fa-play"></i> Start
+                                </button>
+                                <button id="fullscreen-btn" class="btn btn-ghost">
+                                    <i class="fas fa-expand"></i> Fullscreen
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="overlay" id="game-over-screen" role="dialog" aria-modal="true" style="display:none;">
+                        <div class="panel">
+                            <div class="panel-badge danger">CRASH</div>
+                            <h2 class="panel-title">Game Over</h2>
+
+                            <div class="summary">
+                                <div class="sum">
+                                    <div class="sum-k">Distance</div>
+                                    <div class="sum-v"><span id="final-distance">0</span>m</div>
+                                </div>
+                                <div class="sum">
+                                    <div class="sum-k">Score</div>
+                                    <div class="sum-v"><span id="final-score">0</span></div>
+                                </div>
+                                <div class="sum">
+                                    <div class="sum-k">Top Speed</div>
+                                    <div class="sum-v"><span id="final-speed">1</span>x</div>
+                                </div>
+                            </div>
+
+                            <div class="panel-actions">
+                                <button id="restart-btn" class="btn btn-primary">
+                                    <i class="fas fa-redo"></i> Run Again
+                                </button>
+                                <button id="menu-btn" class="btn btn-ghost">
+                                    <i class="fas fa-home"></i> Menu
+                                </button>
+                                <button id="share-btn" class="btn btn-ghost">
+                                    <i class="fas fa-share-alt"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-bar" aria-label="Controls">
+                    <button id="pause-btn" class="btn btn-ghost">
+                        <i class="fas fa-pause"></i> Pause
+                    </button>
+                    <button id="sound-btn" class="btn btn-ghost">
+                        <i class="fas fa-volume-up"></i> Sound
+                    </button>
+                </div>
+            </section>
+
+            <section class="side" aria-label="Info">
+                <div class="card">
+                    <h3><i class="fas fa-info-circle"></i> How to Play</h3>
+                    <ul class="list">
+                        <li><strong>Jump</strong> over cacti (↑ / Space / click).</li>
+                        <li><strong>Duck</strong> under flyers (↓).</li>
+                        <li><strong>Collect coins</strong> for score boosts.</li>
+                        <li>Speed increases the longer you survive.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3><i class="fas fa-chart-line"></i> Stats</h3>
+                    <div class="stats">
+                        <div class="stat"><div id="total-games" class="stat-v">0</div><div class="stat-k">Games</div></div>
+                        <div class="stat"><div id="total-jumps" class="stat-v">0</div><div class="stat-k">Jumps</div></div>
+                        <div class="stat"><div id="total-coins" class="stat-v">0</div><div class="stat-k">Coins</div></div>
+                        <div class="stat"><div id="best-distance" class="stat-v">0</div><div class="stat-k">Best (m)</div></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="game-footer">
+            <p>Dino Runner | Part of Web Games Collection</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

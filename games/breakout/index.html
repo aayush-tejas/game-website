@@ -1,0 +1,156 @@
+<!-- games/breakout/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Breakout Game | Web Games Collection</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Games
+            </a>
+            <h1><i class="fas fa-table-tennis"></i> Breakout Game</h1>
+            <div class="score-board">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="score">Level: <span id="level">1</span></div>
+                <div class="score">Lives: <span id="lives">3</span></div>
+                <div class="score">High Score: <span id="high-score">0</span></div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="game-area">
+                <div class="game-canvas-container">
+                    <canvas id="game-canvas" width="800" height="500"></canvas>
+                    
+                    <div class="game-overlay" id="start-screen">
+                        <div class="overlay-content">
+                            <h2>BREAKOUT</h2>
+                            <p>Break all the bricks with the ball</p>
+                            <p>Use ← → arrow keys or mouse to move the paddle</p>
+                            <button id="start-game-btn" class="game-btn">
+                                <i class="fas fa-play"></i> Start Game
+                            </button>
+                            <div class="level-select">
+                                <h3>Select Level:</h3>
+                                <div class="level-buttons">
+                                    <button class="level-btn active" data-level="1">Level 1</button>
+                                    <button class="level-btn" data-level="2">Level 2</button>
+                                    <button class="level-btn" data-level="3">Level 3</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-overlay" id="game-over-screen">
+                        <div class="overlay-content">
+                            <h2>GAME OVER</h2>
+                            <p>Your score: <span id="final-score">0</span></p>
+                            <div class="overlay-buttons">
+                                <button id="restart-btn" class="game-btn">
+                                    <i class="fas fa-redo"></i> Play Again
+                                </button>
+                                <button id="menu-btn" class="game-btn">
+                                    <i class="fas fa-home"></i> Back to Menu
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="game-overlay" id="level-complete-screen">
+                        <div class="overlay-content">
+                            <h2>LEVEL COMPLETE!</h2>
+                            <p>Score: <span id="level-score">0</span></p>
+                            <p>Get ready for the next level</p>
+                            <button id="next-level-btn" class="game-btn">
+                                <i class="fas fa-arrow-right"></i> Next Level
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="game-controls">
+                    <div class="controls-left">
+                        <div class="control-instruction">
+                            <h3>Controls:</h3>
+                            <p>Use ← → arrow keys or move mouse over the game area</p>
+                        </div>
+                    </div>
+                    
+                    <div class="controls-right">
+                        <button id="pause-btn" class="game-btn">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="sound-btn" class="game-btn">
+                            <i class="fas fa-volume-up"></i> Sound: On
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> How to Play</h3>
+                    <ul>
+                        <li>Use the paddle to bounce the ball and break all the bricks</li>
+                        <li>Move the paddle with arrow keys or mouse</li>
+                        <li>Don't let the ball fall below the paddle</li>
+                        <li>Each broken brick gives you points</li>
+                        <li>Different brick colors have different point values</li>
+                        <li>Clear all bricks to advance to the next level</li>
+                        <li>You have 3 lives - lose them all and it's game over!</li>
+                    </ul>
+                </div>
+                
+                <div class="game-stats">
+                    <h3><i class="fas fa-chart-line"></i> Game Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value" id="total-bricks">0</div>
+                            <div class="stat-label">Bricks Broken</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="highest-level">1</div>
+                            <div class="stat-label">Highest Level</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="total-games">0</div>
+                            <div class="stat-label">Games Played</div>
+                        </div>
+                    </div>
+                    
+                    <div class="powerups">
+                        <h4>Power-ups:</h4>
+                        <div class="powerup-list">
+                            <div class="powerup-item">
+                                <span class="powerup-icon" style="background: #ff6b6b;">2x</span>
+                                <span class="powerup-text">Double points</span>
+                            </div>
+                            <div class="powerup-item">
+                                <span class="powerup-icon" style="background: #4ecdc4;">L</span>
+                                <span class="powerup-text">Extra life</span>
+                            </div>
+                            <div class="powerup-item">
+                                <span class="powerup-icon" style="background: #ffd166;">W</span>
+                                <span class="powerup-text">Wider paddle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <p>Breakout Game | Part of Web Games Collection</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

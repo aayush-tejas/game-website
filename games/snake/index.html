@@ -1,0 +1,91 @@
+<!-- games/snake/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game | Web Games Collection</title>
+    <link rel="stylesheet" href="../shared.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <a href="../../index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Games
+            </a>
+            <h1><i class="fas fa-snake"></i> Snake Game</h1>
+            <div class="score-board">
+                <div class="score">Score: <span id="score">0</span></div>
+                <div class="high-score">High Score: <span id="high-score">0</span></div>
+            </div>
+        </header>
+
+        <main class="game-main">
+            <div class="game-area">
+                <canvas id="game-canvas" width="400" height="400"></canvas>
+                
+                <div class="controls">
+                    <div class="mobile-controls">
+                        <button class="control-btn up" id="up-btn"><i class="fas fa-arrow-up"></i></button>
+                        <div>
+                            <button class="control-btn left" id="left-btn"><i class="fas fa-arrow-left"></i></button>
+                            <button class="control-btn down" id="down-btn"><i class="fas fa-arrow-down"></i></button>
+                            <button class="control-btn right" id="right-btn"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    
+                    <div class="game-buttons">
+                        <button id="start-btn" class="game-btn">
+                            <i class="fas fa-play"></i> Start Game
+                        </button>
+                        <button id="pause-btn" class="game-btn">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button id="reset-btn" class="game-btn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="game-info">
+                <div class="instructions">
+                    <h3><i class="fas fa-info-circle"></i> How to Play</h3>
+                    <ul>
+                        <li>Use arrow keys or buttons to control the snake</li>
+                        <li>Eat the red food to grow and earn points</li>
+                        <li>Avoid hitting the walls or yourself</li>
+                        <li>Each food gives you 10 points</li>
+                    </ul>
+                </div>
+                
+                <div class="game-stats">
+                    <h3><i class="fas fa-chart-line"></i> Game Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat">
+                            <div class="stat-value" id="food-eaten">0</div>
+                            <div class="stat-label">Food Eaten</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="snake-length">3</div>
+                            <div class="stat-label">Snake Length</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value" id="game-time">0</div>
+                            <div class="stat-label">Time (s)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="game-footer">
+            <p>Snake Game | Part of Web Games Collection</p>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

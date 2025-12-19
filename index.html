@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎮 Web Games Collection | Play Free Browser Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="stars3"></div>
+    </div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Animated Shapes -->
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div>
+
+    <div class="container">
+        <!-- Hero Header -->
+        <header class="hero-header">
+            <div class="logo-container">
+                <div class="logo-glow"></div>
+                <div class="logo-icon">
+                    <i class="fas fa-gamepad"></i>
+                </div>
+            </div>
+            <h1 class="glitch-title" data-text="Web Games Collection">
+                <span class="title-line">Web Games</span>
+                <span class="title-line accent">Collection</span>
+            </h1>
+            <p class="subtitle">
+                <span class="typing-text">🚀 Jump into endless fun with our collection of browser games!</span>
+            </p>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <i class="fas fa-gamepad"></i>
+                    <span class="stat-number" data-target="5">0</span>
+                    <span class="stat-label">Games</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-code"></i>
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Free</span>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-bolt"></i>
+                    <span class="stat-number">Instant</span>
+                    <span class="stat-label">Play</span>
+                </div>
+            </div>
+            <div class="cta-buttons">
+                <a href="#games" class="cta-btn primary">
+                    <span>Explore Games</span>
+                    <i class="fas fa-arrow-down"></i>
+                </a>
+                <a href="https://github.com/yourusername/web-games-collection" target="_blank" class="cta-btn secondary">
+                    <i class="fab fa-github"></i>
+                    <span>View Source</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- Games Section -->
+        <section class="games-section" id="games">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-fire"></i>
+                    Choose Your Adventure
+                </h2>
+                <p class="section-subtitle">Click on any game to start playing instantly!</p>
+            </div>
+
+            <div class="games-grid">
+                <!-- Snake Game -->
+                <div class="game-card" id="snake-card" data-tilt data-aos="fade-up">
+                    <div class="card-glow"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <div class="game-icon-wrapper">
+                            <div class="icon-bg"></div>
+                            <div class="game-icon">
+                                <i class="fas fa-worm"></i>
+                            </div>
+                            <div class="icon-ring"></div>
+                        </div>
+                        <h3 class="game-title">Snake Game</h3>
+                        <p class="game-desc">Classic snake game. Eat the food and grow without hitting the walls or yourself!</p>
+                        <div class="game-meta">
+                            <span class="difficulty easy">
+                                <i class="fas fa-star"></i> Easy
+                            </span>
+                            <span class="players">
+                                <i class="fas fa-user"></i> 1 Player
+                            </span>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature"><i class="fas fa-check"></i> High Scores</span>
+                            <span class="feature"><i class="fas fa-check"></i> Classic Mode</span>
+                        </div>
+                        <a href="games/snake/index.html" class="play-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-text">
+                                <i class="fas fa-play"></i>
+                                Play Now
+                            </span>
+                            <span class="btn-shine"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tic Tac Toe -->
+                <div class="game-card" id="tictactoe-card" data-tilt data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-glow"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <div class="game-icon-wrapper">
+                            <div class="icon-bg"></div>
+                            <div class="game-icon">
+                                <i class="fas fa-hashtag"></i>
+                            </div>
+                            <div class="icon-ring"></div>
+                        </div>
+                        <h3 class="game-title">Tic Tac Toe</h3>
+                        <p class="game-desc">The classic 3x3 grid game. Play against the computer or challenge a friend!</p>
+                        <div class="game-meta">
+                            <span class="difficulty easy">
+                                <i class="fas fa-star"></i> Easy
+                            </span>
+                            <span class="players">
+                                <i class="fas fa-user-friends"></i> 1-2 Players
+                            </span>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature"><i class="fas fa-check"></i> VS Computer</span>
+                            <span class="feature"><i class="fas fa-check"></i> 2 Player Mode</span>
+                        </div>
+                        <a href="games/tictactoe/index.html" class="play-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-text">
+                                <i class="fas fa-play"></i>
+                                Play Now
+                            </span>
+                            <span class="btn-shine"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Memory Game -->
+                <div class="game-card" id="memory-card" data-tilt data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-glow"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <div class="game-icon-wrapper">
+                            <div class="icon-bg"></div>
+                            <div class="game-icon">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="icon-ring"></div>
+                        </div>
+                        <h3 class="game-title">Memory Game</h3>
+                        <p class="game-desc">Test your memory by matching pairs of cards. Find all matches in the fewest moves!</p>
+                        <div class="game-meta">
+                            <span class="difficulty medium">
+                                <i class="fas fa-star-half-alt"></i> Medium
+                            </span>
+                            <span class="players">
+                                <i class="fas fa-user"></i> 1 Player
+                            </span>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature"><i class="fas fa-check"></i> Brain Training</span>
+                            <span class="feature"><i class="fas fa-check"></i> Move Counter</span>
+                        </div>
+                        <a href="games/memory/index.html" class="play-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-text">
+                                <i class="fas fa-play"></i>
+                                Play Now
+                            </span>
+                            <span class="btn-shine"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Breakout -->
+                <div class="game-card" id="breakout-card" data-tilt data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-glow"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <div class="game-icon-wrapper">
+                            <div class="icon-bg"></div>
+                            <div class="game-icon">
+                                <i class="fas fa-table-tennis-paddle-ball"></i>
+                            </div>
+                            <div class="icon-ring"></div>
+                        </div>
+                        <h3 class="game-title">Breakout</h3>
+                        <p class="game-desc">Break all the bricks with a bouncing ball and paddle. Don't let the ball fall!</p>
+                        <div class="game-meta">
+                            <span class="difficulty medium">
+                                <i class="fas fa-star-half-alt"></i> Medium
+                            </span>
+                            <span class="players">
+                                <i class="fas fa-user"></i> 1 Player
+                            </span>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature"><i class="fas fa-check"></i> Multiple Levels</span>
+                            <span class="feature"><i class="fas fa-check"></i> Score System</span>
+                        </div>
+                        <a href="games/breakout/index.html" class="play-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-text">
+                                <i class="fas fa-play"></i>
+                                Play Now
+                            </span>
+                            <span class="btn-shine"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Dino Game -->
+                <div class="game-card" id="dino-card" data-tilt data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-glow"></div>
+                    <div class="card-border"></div>
+                    <div class="card-content">
+                        <div class="game-icon-wrapper">
+                            <div class="icon-bg"></div>
+                            <div class="game-icon">
+                                <i class="fas fa-dragon"></i>
+                            </div>
+                            <div class="icon-ring"></div>
+                        </div>
+                        <h3 class="game-title">Dino Runner</h3>
+                        <p class="game-desc">Jump over cacti and avoid obstacles in this endless runner game. How far can you go?</p>
+                        <div class="game-meta">
+                            <span class="difficulty hard">
+                                <i class="fas fa-fire"></i> Hard
+                            </span>
+                            <span class="players">
+                                <i class="fas fa-user"></i> 1 Player
+                            </span>
+                        </div>
+                        <div class="game-features">
+                            <span class="feature"><i class="fas fa-check"></i> Endless Mode</span>
+                            <span class="feature"><i class="fas fa-check"></i> Speed Increase</span>
+                        </div>
+                        <a href="games/dino/index.html" class="play-btn">
+                            <span class="btn-bg"></span>
+                            <span class="btn-text">
+                                <i class="fas fa-play"></i>
+                                Play Now
+                            </span>
+                            <span class="btn-shine"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="modern-footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <span class="footer-title">Web Games Collection</span>
+                </div>
+                <div class="footer-info">
+                    <p class="creator">
+                        <i class="fas fa-code"></i>
+                        Created with <span class="heart">❤️</span> by <strong>Aayush Tejas</strong>
+                    </p>
+                    <p class="tech-stack">
+                        <span class="tech"><i class="fab fa-html5"></i> HTML</span>
+                        <span class="tech"><i class="fab fa-css3-alt"></i> CSS</span>
+                        <span class="tech"><i class="fab fa-js"></i> JavaScript</span>
+                    </p>
+                </div>
+                <div class="footer-wave">
+                    <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                        <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+                    </svg>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Web Games Collection. All rights reserved. Have fun! 🎮</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Cursor Effect -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>

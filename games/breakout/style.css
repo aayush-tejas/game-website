@@ -1,0 +1,360 @@
+/* games/breakout/style.css */
+:root {
+    --paddle-color: #4cc9f0;
+    --ball-color: #f72585;
+    --brick-1: #4361ee;
+    --brick-2: #3a0ca3;
+    --brick-3: #7209b7;
+    --brick-4: #f72585;
+    --bg-color: #0d1b2a;
+    --canvas-bg: #1b263b;
+}
+
+body {
+    background-color: var(--bg-color);
+}
+
+.game-header h1 i {
+    color: var(--paddle-color);
+}
+
+.score-board {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.score {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.game-area {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.game-canvas-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#game-canvas {
+    background-color: var(--canvas-bg);
+    border-radius: 10px;
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.game-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    z-index: 10;
+}
+
+#game-over-screen, #level-complete-screen {
+    display: none;
+}
+
+.overlay-content {
+    text-align: center;
+    padding: 40px;
+    background: rgba(27, 38, 59, 0.9);
+    border-radius: 15px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
+}
+
+.overlay-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--paddle-color);
+}
+
+.overlay-content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #ccc;
+}
+
+.overlay-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.level-select {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.level-select h3 {
+    margin-bottom: 15px;
+    color: #ccc;
+}
+
+.level-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.level-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ccc;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+}
+
+.level-btn.active {
+    background: rgba(76, 201, 240, 0.3);
+    color: var(--paddle-color);
+}
+
+.level-btn:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.game-btn {
+    padding: 12px 25px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+#start-game-btn, #next-level-btn {
+    background: linear-gradient(90deg, #2ecc71, #27ae60);
+    color: white;
+}
+
+#restart-btn {
+    background: linear-gradient(90deg, #4361ee, #3a0ca3);
+    color: white;
+}
+
+#menu-btn {
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    color: white;
+}
+
+#pause-btn {
+    background: linear-gradient(90deg, #f39c12, #e67e22);
+    color: white;
+}
+
+#sound-btn {
+    background: linear-gradient(90deg, #9b59b6, #8e44ad);
+    color: white;
+}
+
+.game-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.game-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.control-instruction h3 {
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+.control-instruction p {
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.controls-right {
+    display: flex;
+    gap: 10px;
+}
+
+.game-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.instructions, .game-stats {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.instructions h3, .game-stats h3 {
+    margin-bottom: 15px;
+    color: var(--paddle-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.instructions ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.instructions li {
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ccc;
+}
+
+.instructions li:last-child {
+    border-bottom: none;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--paddle-color);
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #aaa;
+}
+
+.powerups h4 {
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.powerup-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.powerup-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+}
+
+.powerup-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: white;
+}
+
+.powerup-text {
+    color: #ccc;
+}
+
+/* Responsive design */
+@media (max-width: 850px) {
+    #game-canvas {
+        height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .game-info {
+        grid-template-columns: 1fr;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .controls-right {
+        justify-content: center;
+    }
+    
+    .overlay-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .game-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    #game-canvas {
+        height: 300px;
+    }
+    
+    .score-board {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .level-buttons {
+        flex-direction: column;
+    }
+}
